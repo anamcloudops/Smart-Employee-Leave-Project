@@ -1,0 +1,1056 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELMP | Admin Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 15px;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* LOGIN */
+
+#loginScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #10233f, #245b91);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 15px 45px #0003;
+}
+
+.login-card h1 {
+    color: #163b65;
+    margin-bottom: 8px;
+    font-size: 25px;
+}
+
+.login-card p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.login-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.login-btn {
+    width: 100%;
+    background: #1765b3;
+    color: white;
+    margin-top: 22px;
+    padding: 13px;
+}
+
+.login-error {
+    color: #dc2626;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+/* DASHBOARD */
+
+#dashboardScreen {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: #142b4a;
+    color: white;
+    padding: 25px 16px;
+    flex-shrink: 0;
+}
+
+.brand {
+    font-size: 19px;
+    font-weight: bold;
+    padding: 5px 10px 30px;
+    line-height: 1.5;
+}
+
+.brand span {
+    display: block;
+    font-size: 11px;
+    color: #a8c2df;
+    font-weight: normal;
+}
+
+.nav-title {
+    font-size: 11px;
+    color: #8ca7c6;
+    margin: 20px 10px 10px;
+    text-transform: uppercase;
+}
+
+.nav-btn {
+    width: 100%;
+    background: transparent;
+    color: #dbeafe;
+    text-align: left;
+    padding: 13px 12px;
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background: #294d75;
+    color: white;
+}
+
+.logout-btn {
+    width: 100%;
+    margin-top: 35px;
+    background: #dc2626;
+    color: white;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    background: white;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.topbar h2 {
+    font-size: 21px;
+}
+
+.admin-label {
+    background: #e0edff;
+    color: #1d4f91;
+    border-radius: 20px;
+    padding: 9px 14px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.content {
+    padding: 25px;
+}
+
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+.welcome {
+    margin-bottom: 22px;
+}
+
+.welcome h2 {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.welcome p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 11px;
+    border: 1px solid #e5eaf0;
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.stat-card h2 {
+    margin-top: 13px;
+    font-size: 29px;
+    color: #1759a6;
+}
+
+.stat-card.pending h2 {
+    color: #d97706;
+}
+
+.stat-card.approved h2 {
+    color: #15803d;
+}
+
+.stat-card.rejected h2 {
+    color: #dc2626;
+}
+
+.panel {
+    background: white;
+    border-radius: 11px;
+    padding: 22px;
+    margin-bottom: 22px;
+    border: 1px solid #e5eaf0;
+}
+
+.panel h3 {
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.action-btn {
+    background: #1765b3;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    text-align: left;
+    padding: 13px 12px;
+    border-bottom: 1px solid #e8edf3;
+    font-size: 13px;
+}
+
+th {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.Pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.Approved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.Rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.approve {
+    background: #15803d;
+    color: white;
+    margin: 2px;
+}
+
+.reject {
+    background: #dc2626;
+    color: white;
+    margin: 2px;
+}
+
+.message {
+    padding: 12px;
+    background: #fee2e2;
+    color: #991b1b;
+    border-radius: 7px;
+    margin-top: 12px;
+    display: none;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media(max-width:850px) {
+    #dashboardScreen {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 14px;
+    }
+
+    .brand {
+        padding-bottom: 10px;
+    }
+
+    .nav-title {
+        display: none;
+    }
+
+    .nav-btn {
+        width: auto;
+        margin: 5px 2px;
+    }
+
+    .logout-btn {
+        width: auto;
+        margin: 5px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:500px) {
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .content {
+        padding: 13px;
+    }
+
+    .topbar {
+        padding: 15px;
+    }
+
+    .topbar h2 {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ADMIN LOGIN -->
+
+<section id="loginScreen">
+
+    <div class="login-card">
+
+        <h1>Admin Login</h1>
+        <p>Employee Leave Management Portal</p>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+            <input type="email" id="adminEmail"
+                   placeholder="Enter admin email" required>
+
+            <label>Password</label>
+            <input type="password" id="adminPassword"
+                   placeholder="Enter password" required>
+
+            <button class="login-btn" type="submit">
+                Login to Dashboard
+            </button>
+
+            <div id="loginError" class="login-error"></div>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- ADMIN DASHBOARD -->
+
+<section id="dashboardScreen" class="hidden">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            ELMP
+            <span>ADMIN CONTROL PANEL</span>
+        </div>
+
+        <div class="nav-title">MAIN MENU</div>
+
+        <button class="nav-btn active"
+                onclick="showPage('overview',this)">
+            Overview
+        </button>
+
+        <button class="nav-btn"
+                onclick="showPage('employees',this)">
+            Employee Management
+        </button>
+
+        <button class="nav-btn"
+                onclick="showPage('leaves',this)">
+            Leave Management
+        </button>
+
+        <button class="nav-btn"
+                onclick="showPage('reports',this)">
+            Reports
+        </button>
+
+        <button class="logout-btn" onclick="logout()">
+            Logout
+        </button>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h2 id="pageTitle">Admin Overview</h2>
+            <span class="admin-label">ADMIN</span>
+        </header>
+
+        <div class="content">
+
+            <!-- OVERVIEW -->
+
+            <section id="overview" class="page-section active">
+
+                <div class="welcome">
+                    <h2>Welcome, Administrator!</h2>
+                    <p>Monitor employees and manage leave requests.</p>
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <p>Total Employees</p>
+                        <h2 id="totalEmployees">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Applications</p>
+                        <h2 id="totalLeaves">0</h2>
+                    </div>
+
+                    <div class="stat-card pending">
+                        <p>Pending</p>
+                        <h2 id="pendingLeaves">0</h2>
+                    </div>
+
+                    <div class="stat-card approved">
+                        <p>Approved</p>
+                        <h2 id="approvedLeaves">0</h2>
+                    </div>
+
+                    <div class="stat-card rejected">
+                        <p>Rejected</p>
+                        <h2 id="rejectedLeaves">0</h2>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+                    <h3>Recent Leave Applications</h3>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Leave ID</th>
+                                    <th>Employee ID</th>
+                                    <th>Leave Type</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentLeaves">
+                                <tr>
+                                    <td colspan="4">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- EMPLOYEE MANAGEMENT -->
+
+            <section id="employees" class="page-section">
+
+                <div class="panel">
+                    <h3>Employee Directory</h3>
+
+                    <button class="action-btn"
+                            onclick="loadData()">
+                        Refresh Employees
+                    </button>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Employee ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Job Role</th>
+                                    <th>Manager</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="employeeTable">
+                                <tr>
+                                    <td colspan="6">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- LEAVE MANAGEMENT -->
+
+            <section id="leaves" class="page-section">
+
+                <div class="panel">
+                    <h3>Manage Leave Applications</h3>
+
+                    <button class="action-btn"
+                            onclick="loadData()">
+                        Refresh Applications
+                    </button>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Leave ID</th>
+                                    <th>Employee ID</th>
+                                    <th>Leave Type</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="leaveTable">
+                                <tr>
+                                    <td colspan="8">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- REPORTS -->
+
+            <section id="reports" class="page-section">
+
+                <div class="panel">
+                    <h3>Leave Management Reports</h3>
+
+                    <div class="stats">
+
+                        <div class="stat-card">
+                            <p>Total Employees</p>
+                            <h2 id="reportEmployees">0</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Total Applications</p>
+                            <h2 id="reportLeaves">0</h2>
+                        </div>
+
+                        <div class="stat-card approved">
+                            <p>Approved</p>
+                            <h2 id="reportApproved">0</h2>
+                        </div>
+
+                        <div class="stat-card rejected">
+                            <p>Rejected</p>
+                            <h2 id="reportRejected">0</h2>
+                        </div>
+
+                    </div>
+
+                    <button class="action-btn"
+                            onclick="window.print()">
+                        Print Report
+                    </button>
+
+                    <p style="font-size:13px;color:#64748b">
+                        Report statistics are calculated from the
+                        current employee and leave records.
+                    </p>
+                </div>
+
+            </section>
+
+            <div id="dashboardError" class="message"></div>
+
+        </div>
+
+        <footer>
+            Employee Leave Management Portal | AWS Cloud Project
+        </footer>
+
+    </main>
+
+</section>
+
+<script>
+
+// YOUR EXISTING AWS API GATEWAY URL
+const API =
+"https://udc2d88erh.execute-api.us-east-1.amazonaws.com";
+
+// DEMONSTRATION LOGIN ONLY
+// This is NOT secure production authentication.
+const ADMIN_EMAIL = "admin@elmp.com";
+const ADMIN_PASSWORD = "Admin@123";
+
+// Login
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("adminEmail")
+        .value.trim();
+
+    const password = document.getElementById("adminPassword")
+        .value;
+
+    if (email === ADMIN_EMAIL &&
+        password === ADMIN_PASSWORD) {
+
+        sessionStorage.setItem("elmpAdminDemo", "true");
+
+        openDashboard();
+
+    } else {
+
+        document.getElementById("loginError").textContent =
+            "Invalid email or password. Please try again.";
+
+    }
+
+});
+
+// Show dashboard
+function openDashboard() {
+
+    document.getElementById("loginScreen")
+        .classList.add("hidden");
+
+    document.getElementById("dashboardScreen")
+        .classList.remove("hidden");
+
+    loadData();
+}
+
+// Logout
+function logout() {
+
+    sessionStorage.removeItem("elmpAdminDemo");
+
+    document.getElementById("dashboardScreen")
+        .classList.add("hidden");
+
+    document.getElementById("loginScreen")
+        .classList.remove("hidden");
+
+    document.getElementById("loginForm").reset();
+
+}
+
+// Check session
+if (sessionStorage.getItem("elmpAdminDemo") === "true") {
+    openDashboard();
+}
+
+// API request
+async function apiRequest(path, method = "GET", data = null) {
+
+    const options = {
+        method: method,
+        headers: {
+            "Content-Type": "application/json"
+        }
+    };
+
+    if (data !== null) {
+        options.body = JSON.stringify(data);
+    }
+
+    const response = await fetch(API + path, options);
+
+    const text = await response.text();
+
+    let result;
+
+    try {
+        result = text ? JSON.parse(text) : {};
+    } catch {
+        throw new Error("Invalid API response: " + text);
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            result.message || result.error ||
+            "HTTP Error: " + response.status
+        );
+    }
+
+    return result;
+}
+
+// Load employees and leave records
+let employees = [];
+let leaves = [];
+
+async function loadData() {
+
+    const errorBox = document.getElementById("dashboardError");
+
+    errorBox.style.display = "none";
+
+    try {
+
+        const results = await Promise.all([
+            apiRequest("/employees"),
+            apiRequest("/leaves")
+        ]);
+
+        employees = Array.isArray(results[0])
+            ? results[0]
+            : (results[0].employees || []);
+
+        leaves = Array.isArray(results[1])
+            ? results[1]
+            : (results[1].leaves || []);
+
+        updateStatistics();
+        renderEmployees();
+        renderLeaves();
+        renderRecentLeaves();
+
+    } catch(error) {
+
+        errorBox.textContent = error.message;
+        errorBox.style.display = "block";
+
+    }
+}
+
+// Statistics
+function updateStatistics() {
+
+    const pending = leaves.filter(
+        l => l.status === "Pending"
+    ).length;
+
+    const approved = leaves.filter(
+        l => l.status === "Approved"
+    ).length;
+
+    const rejected = leaves.filter(
+        l => l.status === "Rejected"
+    ).length;
+
+    setText("totalEmployees", employees.length);
+    setText("totalLeaves", leaves.length);
+    setText("pendingLeaves", pending);
+    setText("approvedLeaves", approved);
+    setText("rejectedLeaves", rejected);
+
+    setText("reportEmployees", employees.length);
+    setText("reportLeaves", leaves.length);
+    setText("reportApproved", approved);
+    setText("reportRejected", rejected);
+}
+
+function setText(id, value) {
+    document.getElementById(id).textContent = value;
+}
+
+// Employee directory
+function renderEmployees() {
+
+    const table = document.getElementById("employeeTable");
+
+    table.innerHTML = "";
+
+    if (employees.length === 0) {
+        table.innerHTML =
+            '<tr><td colspan="6">No employees found.</td></tr>';
+        return;
+    }
+
+    employees.forEach(employee => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            employee.employee_id,
+            employee.employee_name || employee.name,
+            employee.department,
+            employee.job_role,
+            employee.manager,
+            employee.onboarding_status || "Active"
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value || "-";
+            row.appendChild(cell);
+        });
+
+        table.appendChild(row);
+
+    });
+
+}
+
+// Leave management
+function renderLeaves() {
+
+    const table = document.getElementById("leaveTable");
+
+    table.innerHTML = "";
+
+    if (leaves.length === 0) {
+        table.innerHTML =
+            '<tr><td colspan="8">No leave applications found.</td></tr>';
+        return;
+    }
+
+    leaves.forEach(leave => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            leave.leave_id,
+            leave.employee_id,
+            leave.leave_type,
+            leave.start_date,
+            leave.end_date,
+            leave.reason
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value || "-";
+            row.appendChild(cell);
+        });
+
+        const statusCell = document.createElement("td");
+        const badge = document.createElement("span");
+
+        const status = leave.status || "Pending";
+
+        badge.className = "status " + status;
+        badge.textContent = status;
+
+        statusCell.appendChild(badge);
+        row.appendChild(statusCell);
+
+        const actionCell = document.createElement("td");
+
+        if (status === "Pending") {
+
+            const approve = document.createElement("button");
+            approve.className = "approve";
+            approve.textContent = "Approve";
+
+            approve.onclick = () =>
+                updateLeave(leave.leave_id, "Approved");
+
+            const reject = document.createElement("button");
+            reject.className = "reject";
+            reject.textContent = "Reject";
+
+            reject.onclick = () =>
+                updateLeave(leave.leave_id, "Rejected");
+
+            actionCell.append(approve, reject);
+
+        } else {
+
+            actionCell.textContent = "Reviewed";
+
+        }
+
+        row.appendChild(actionCell);
+        table.appendChild(row);
+
+    });
+
+}
+
+// Recent applications
+function renderRecentLeaves() {
+
+    const table = document.getElementById("recentLeaves");
+
+    table.innerHTML = "";
+
+    const recent = [...leaves].reverse().slice(0, 5);
+
+    if (recent.length === 0) {
+        table.innerHTML =
+            '<tr><td colspan="4">No applications found.</td></tr>';
+        return;
+    }
+
+    recent.forEach(leave => {
+
+        const row = document.createElement("tr");
+
+        [
+            leave.leave_id,
+            leave.employee_id,
+            leave.leave_type,
+            leave.status
+        ].forEach(value => {
+
+            const cell = document.createElement("td");
+            cell.textContent = value || "-";
+            row.appendChild(cell);
+
+        });
+
+        table.appendChild(row);
+
+    });
+
+}
+
+// Approve or reject
+async function updateLeave(leaveId, status) {
+
+    const confirmAction = confirm(
+        "Are you sure you want to " +
+        status.toLowerCase() + " this application?"
+    );
+
+    if (!confirmAction) return;
+
+    try {
+
+        await apiRequest(
+            "/leaves/" + encodeURIComponent(leaveId),
+            "PUT",
+            { status: status }
+        );
+
+        alert("Leave " + status.toLowerCase() +
+              " successfully!");
+
+        await loadData();
+
+    } catch(error) {
+
+        alert("Unable to update leave: " + error.message);
+
+    }
+
+}
+
+// Navigation
+function showPage(pageId, button) {
+
+    document.querySelectorAll(".page-section")
+        .forEach(section =>
+            section.classList.remove("active")
+        );
+
+    document.getElementById(pageId)
+        .classList.add("active");
+
+    document.querySelectorAll(".nav-btn")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    const titles = {
+        overview: "Admin Overview",
+        employees: "Employee Management",
+        leaves: "Leave Management",
+        reports: "Reports"
+    };
+
+    document.getElementById("pageTitle").textContent =
+        titles[pageId];
+
+    if (sessionStorage.getItem("elmpAdminDemo") === "true") {
+        loadData();
+    }
+
+}
+
+</script>
+
+</body>
+</html>
